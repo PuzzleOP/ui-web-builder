@@ -1,0 +1,189 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://example.com/schemas/template-meta.schema.json",
+  "title": "TemplateMeta",
+  "description": "Schema describing metadata for AI web builder template packs.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["id", "name", "version", "tags", "defaults", "build", "content", "assets"],
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9-]+$",
+      "description": "Unique identifier for the template pack (kebab-case)."
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Human-readable template name."
+    },
+    "description": {
+      "type": "string",
+      "description": "Short marketing description."
+    },
+    "version": {
+      "type": "string",
+      "pattern": "^\\d+\\.\\d+\\.\\d+$",
+      "description": "Semantic version of the template pack."
+    },
+    "author": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name"],
+      "properties": {
+        "name": { "type": "string", "minLength": 1 },
+        "url": { "type": "string", "format": "uri" },
+        "contact": { "type": "string" }
+      }
+    },
+    "license": {
+      "type": "string",
+      "description": "License identifier (SPDX)."
+    },
+    "tags": {
+      "type": "array",
+      "items": { "type": "string" },
+      "minItems": 1,
+      "description": "Vertical or feature tags (e.g., restaurant, ecommerce)."
+    },
+    "defaults": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "colors": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "primary": { "type": "string", "pattern": "^#(?:[0-9a-fA-F]{3}){1,2}$" },
+            "secondary": { "type": "string", "pattern": "^#(?:[0-9a-fA-F]{3}){1,2}$" },
+            "accent": { "type": "string", "pattern": "^#(?:[0-9a-fA-F]{3}){1,2}$" },
+            "neutral": { "type": "string", "pattern": "^#(?:[0-9a-fA-F]{3}){1,2}$" }
+          }
+        },
+        "design": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "complexity": { "type": "number", "minimum": 0, "maximum": 100 },
+            "effectsDensity": { "type": "number", "minimum": 0, "maximum": 100 },
+            "staticness": { "type": "number", "minimum": 0, "maximum": 100 },
+            "modernity": { "type": "number", "minimum": 0, "maximum": 100 },
+            "minimalism": { "type": "number", "minimum": 0, "maximum": 100 },
+            "typographyScale": { "type": "number" },
+            "radiusScale": { "type": "number" }
+          }
+        },
+        "animations": {
+          "type": "array",
+          "items": { "type": "string" }
+        }
+      }
+    },
+    "build": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["dev", "build"],
+      "properties": {
+        "manager": {
+          "type": "string",
+          "enum": ["npm", "pnpm", "yarn", "bun"],
+          "default": "pnpm"
+        },
+        "dev": { "type": "string", "minLength": 1 },
+        "build": { "type": "string", "minLength": 1 },
+        "export": { "type": "string" },
+        "preview": { "type": "string" }
+      }
+    },
+    "content": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["schema", "mappings"],
+      "properties": {
+        "schema": { "type": "string", "description": "Relative path to JSON schema for content." },
+        "mappings": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["source", "description"],
+            "properties": {
+              "source": { "type": "string", "description": "JSON pointer within content data." },
+              "description": { "type": "string" },
+              "required": { "type": "boolean", "default": false }
+            }
+          }
+        }
+      }
+    },
+    "assets": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["logo", "images"],
+      "properties": {
+        "logo": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["path"],
+          "properties": {
+            "path": { "type": "string" },
+            "preferredFormats": {
+              "type": "array",
+              "items": { "type": "string" },
+              "default": ["svg", "png"]
+            }
+          }
+        },
+        "images": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["path", "max"],
+          "properties": {
+            "path": { "type": "string" },
+            "max": { "type": "integer", "minimum": 0, "maximum": 20 }
+          }
+        }
+      }
+    },
+    "dependencies": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "node": { "type": "string", "description": "Required Node.js version" },
+        "pnpm": { "type": "string" },
+        "bun": { "type": "string" },
+        "extras": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["name"],
+            "properties": {
+              "name": { "type": "string" },
+              "version": { "type": "string" },
+              "reason": { "type": "string" }
+            }
+          }
+        }
+      }
+    },
+    "preview": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "port": { "type": "integer", "minimum": 0, "maximum": 65535 },
+        "publicDir": { "type": "string" },
+        "entry": { "type": "string" }
+      }
+    },
+    "instructions": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "preSetup": { "type": "array", "items": { "type": "string" } },
+        "postInstall": { "type": "array", "items": { "type": "string" } },
+        "notes": { "type": "string" }
+      }
+    }
+  }
+}

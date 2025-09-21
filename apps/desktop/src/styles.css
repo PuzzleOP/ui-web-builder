@@ -1,0 +1,109 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    color-scheme: dark;
+
+    --color-brand-primary: #7c3aed;
+    --color-brand-subtle: rgba(124, 58, 237, 0.12);
+    --color-brand-foreground: #f8fafc;
+
+    --color-accent-primary: #10b981;
+    --color-accent-foreground: #022c22;
+
+    --color-neutral-50: #f1f5f9;
+    --color-neutral-100: #f8fafc;
+    --color-neutral-200: #e2e8f0;
+    --color-neutral-300: #cbd5f5;
+    --color-neutral-400: #94a3b8;
+    --color-neutral-500: #64748b;
+    --color-neutral-600: #475569;
+    --color-neutral-700: #334155;
+    --color-neutral-900: #0f172a;
+
+    --color-surface-100: #1e293b;
+    --color-surface-200: #1b2536;
+    --color-surface-300: #162030;
+    --color-surface-900: #0b1220;
+    --color-surface-950: #020617;
+
+    --color-border: rgba(148, 163, 184, 0.2);
+    --color-muted: rgba(148, 163, 184, 0.1);
+
+    --radius-base: 0.5rem;
+    --radius-lg: 0.75rem;
+    --radius-xl: 1.5rem;
+    --radius-2xl: 2rem;
+
+    --space-gutter: 1.25rem;
+    --space-panel: 1.5rem;
+
+    --type-scale-display-lg: clamp(2.75rem, 4vw, 3.25rem);
+    --type-scale-display-sm: clamp(2.25rem, 3vw, 2.5rem);
+    --type-scale-heading: clamp(1.75rem, 2vw, 2rem);
+    --type-scale-subheading: clamp(1.25rem, 1.6vw, 1.5rem);
+    --type-scale-body: 1rem;
+    --type-scale-caption: 0.875rem;
+
+    --type-leading-tight: 1.1;
+    --type-leading-snug: 1.25;
+    --type-leading-normal: 1.5;
+    --type-leading-relaxed: 1.65;
+
+    --transition-easing: cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+
+  body {
+    min-height: 100vh;
+    background-color: var(--color-surface-950);
+    color: var(--color-neutral-100);
+    font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    font-weight: 600;
+  }
+
+  h1 {
+    font-size: var(--type-scale-display-lg);
+    line-height: var(--type-leading-tight);
+  }
+
+  h2 {
+    font-size: var(--type-scale-display-sm);
+    line-height: var(--type-leading-tight);
+  }
+
+  h3 {
+    font-size: var(--type-scale-heading);
+    line-height: var(--type-leading-snug);
+  }
+
+  p,
+  li,
+  span {
+    font-size: var(--type-scale-body);
+    line-height: var(--type-leading-normal);
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+}

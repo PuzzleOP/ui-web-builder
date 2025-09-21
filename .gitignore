@@ -1,0 +1,33 @@
+# Node / PNPM
+node_modules/
+pnpm-lock.yaml
+
+# Logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Build output
+dist/
+build/
+out/
+apps/desktop/.vite/
+apps/desktop/dist/
+
+# Environment files
+.env
+.env.local
+.env.production
+apps/desktop/.env
+apps/desktop/.env.*
+
+# Rust / Tauri
+apps/desktop/src-tauri/target/
+*.pdb
+*.dSYM
+
+# IDE settings
+.idea/
+.vscode/
+.DS_Store

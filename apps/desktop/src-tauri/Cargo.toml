@@ -1,0 +1,20 @@
+[package]
+name = "desktop"
+version = "0.0.0"
+edition = "2021"
+description = "Tauri desktop shell for AI web builder"
+
+[build-dependencies]
+tauri-build = { version = "1.5", features = [] }
+
+[dependencies]
+chrono = { version = "0.4", features = ["serde", "clock"] }
+dirs = "5.0"
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+tauri = { version = "1.5", features = ["shell-open"] }
+
+[profile.release]
+panic = "abort"
+codegen-units = 1
+lto = true

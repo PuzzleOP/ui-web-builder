@@ -1,0 +1,72 @@
+{
+  "$schema": "../meta.schema.json",
+  "id": "next-tailwind-shadcn",
+  "name": "Next.js + Tailwind + shadcn",
+  "version": "1.0.0",
+  "description": "Next.js marketing site starter with Tailwind and shadcn/ui components.",
+  "author": {
+    "name": "AI Web Builder Team",
+    "url": "https://example.com"
+  },
+  "license": "MIT",
+  "tags": ["landing", "marketing", "react"],
+  "defaults": {
+    "colors": {
+      "primary": "#7C3AED",
+      "secondary": "#10B981",
+      "accent": "#F59E0B",
+      "neutral": "#0F172A"
+    },
+    "design": {
+      "complexity": 55,
+      "effectsDensity": 45,
+      "staticness": 35,
+      "modernity": 80,
+      "minimalism": 65,
+      "typographyScale": 1.05,
+      "radiusScale": 1.1
+    },
+    "animations": ["fade-in-up", "staggered-cards", "hover-lift"]
+  },
+  "build": {
+    "manager": "pnpm",
+    "dev": "pnpm dev",
+    "build": "pnpm build",
+    "export": "pnpm export"
+  },
+  "content": {
+    "schema": "./content.schema.json",
+    "mappings": [
+      { "source": "/business/name", "description": "Brand name", "required": true },
+      { "source": "/business/tagline", "description": "Hero tagline", "required": true },
+      { "source": "/sections/hero/cta", "description": "Primary call-to-action text" }
+    ]
+  },
+  "assets": {
+    "logo": {
+      "path": "public/assets/logo",
+      "preferredFormats": ["svg", "png"]
+    },
+    "images": {
+      "path": "public/assets/images",
+      "max": 20
+    }
+  },
+  "dependencies": {
+    "node": ">=18.18.0",
+    "pnpm": ">=8",
+    "extras": [
+      { "name": "framer-motion", "version": "^11", "reason": "Hero animations" }
+    ]
+  },
+  "preview": {
+    "port": 3000,
+    "publicDir": "public",
+    "entry": "src/pages/index.tsx"
+  },
+  "instructions": {
+    "preSetup": ["pnpm install"],
+    "postInstall": ["pnpm exec prisma generate"],
+    "notes": "Ensure `.env.local` is configured with analytics tokens before shipping."
+  }
+}
